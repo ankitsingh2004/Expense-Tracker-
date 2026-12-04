@@ -1,6 +1,6 @@
 import React from "react";
 import { FaFileInvoiceDollar } from "react-icons/fa";
-import "../styles/NoTransactions.css"
+import "../styles/NoTransactions.css";
 
 function NoTransactions() {
   return (
