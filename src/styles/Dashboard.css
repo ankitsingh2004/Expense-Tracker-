@@ -1,89 +1,123 @@
-
 .dashboard {
-    padding:1rem 2rem;
-  }
-  
-  .balance-card {
-    background: #f9f9f9;
-    padding: 0.5rem 1.5rem;
-    border-radius: 10px;
-    margin-bottom: 1rem;
-  }
-  
-  .summary-cards {
-    display: flex;
-    gap: 1rem;
-  }
-  
-  .income-card, .expense-card {
-    flex: 1;
-    background: #fff;
-    padding: 1rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  }
-  .add-transaction {
-    background: #dc3545;
-    color: white;
-    padding: 0.7rem 1.5rem;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    height: 40px;
-    width: 190px;
-  }
-  
-.dashboard-inner{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(0.8rem, 3vw, 2rem);
+}
 
-  .transactions-chart-row {
-    display: flex;
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-  
-  .transactions {
-    flex: 1;
-    background: #fff;
-    padding: 1.5rem;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  }
+.dashboard-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
 
-  .transactions ul {
-    list-style: none;
-    padding: 0;
-  }
-  
-  .transactions li {
-    padding: 0.5rem 0;
-    border-bottom: 1px solid #ddd;
-    display: flex;
-        justify-content: space-between;
-  }
-  
+.dashboard-inner h2 {
+  margin: 0;
+}
+
+.add-transaction {
+  background: var(--gradient);
+  color: #fff;
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  min-height: 42px;
+  box-shadow: var(--shadow-hover);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add-transaction:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(99, 102, 241, 0.3);
+}
+
+.add-transaction:active {
+  transform: scale(0.97);
+}
+
+.transactions-chart-row {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.transactions,
 .expense-chart {
-    flex: 1;
-    background: #fff;
-    padding: 1.5rem;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  flex: 1;
+  min-width: 0; /* lets flex children shrink so charts don't overflow */
+  background: var(--card);
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.6s ease both;
+}
+
+.expense-chart {
+  animation-delay: 0.15s;
+}
+
+.transactions ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.transactions li {
+  padding: 0.7rem 0.4rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 8px;
+  animation: fadeUp 0.45s ease both;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.transactions li:hover {
+  background: rgba(99, 102, 241, 0.06);
+  transform: translateX(4px);
+}
+
+.transactions li:last-child {
+  border-bottom: none;
+}
+
+.transaction-amount {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chart-container {
+  position: relative;
+  height: 350px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.chart-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@media (max-width: 900px) {
+  .transactions-chart-row {
+    flex-direction: column;
   }
-  
+}
+
+@media (max-width: 480px) {
   .chart-container {
-    height: 350px;
+    height: 280px;
+  }
+
+  .add-transaction {
     width: 100%;
-    display: flex;
-    justify-content: center;
   }
-  
-  .chart-container canvas {
-    width: 90% !important;
-    height: 100% !important;
-  }
-  
-  
-  
+}
