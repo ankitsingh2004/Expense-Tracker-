@@ -1,12 +1,26 @@
 .no-transactions {
-    text-align: center;
-    padding: 20px;
-    color: #555;
-  }
-  
-  .no-transactions-icon {
-    font-size: 50px;
-    color: #888;
-    margin-bottom: 10px;
-  }
-  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--muted);
+  animation: fadeUp 0.5s ease both;
+}
+
+.no-transactions-icon {
+  font-size: 4rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.no-transactions h3 {
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
