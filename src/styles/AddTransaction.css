@@ -1,71 +1,91 @@
-
 .add-transaction-container {
-    max-width: 450px;
-    margin: 40px auto;
-    padding: 20px;
-  }
-  
-  .transaction-box {
-    background: #fff;
-    padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    border: 1px solid #ddd;
-  }
-  .transaction-box input{
-    width: 374px;
-  }
-  
-  .transaction-type {
-    display: flex;
-    gap: 20px;
-    font-size: 16px;
-    font-weight: 500;
-    margin-bottom: 20px;
-  }
-  .transaction-type input{
-    width: 100%;
-  }
-  
-  .transaction-type label {
-    display: flex;
-    align-items: baseline;
-    gap: 5px;
-    cursor: pointer;
-  }
-  
-  textarea{
-    width: 374px !important;
-  }
-  
-  input, select, textarea {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 15px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 16px;
-    outline: none;
-    transition: border 0.3s;
-  }
-  
-  input:focus, select:focus, textarea:focus {
-    border: 1px solid #007bff;
-  }
-  
-  button {
-    width: 100%;
-    background: #dc3545;
-    color: white;
-    padding: 12px;
-    font-size: 16px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: background 0.3s;
-  }
-  
-  /* button:hover {
-    background: #333;
-  } */
+  max-width: 480px;
+  margin: clamp(1rem, 4vw, 40px) auto;
+  padding: 0 1rem;
+}
+
+.transaction-box {
+  background: var(--card);
+  padding: clamp(1.2rem, 4vw, 2rem);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  animation: popIn 0.4s ease both;
+}
+
+.transaction-box h2 {
+  text-align: center;
+  margin-bottom: 1.2rem;
+}
+
+.transaction-type {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 1.2rem;
+}
+
+.transaction-type label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.transaction-type input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+/* scoped so they don't affect other pages */
+.transaction-box input:not([type="radio"]),
+.transaction-box select,
+.transaction-box textarea {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: #fff;
+  outline: none;
+  transition: border 0.25s ease, box-shadow 0.25s ease;
+}
+
+.transaction-box textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.transaction-box input:focus,
+.transaction-box select:focus,
+.transaction-box textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.transaction-box button {
+  width: 100%;
+  background: var(--gradient);
+  color: #fff;
+  padding: 0.85rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.transaction-box button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.transaction-box button:active {
+  transform: scale(0.98);
+}
