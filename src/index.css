@@ -1,16 +1,145 @@
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #1e2235;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+  --income: #16a34a;
+  --expense: #dc2626;
+  --danger: #dc3545;
+  --radius: 14px;
+  --shadow: 0 4px 14px rgba(30, 34, 53, 0.08);
+  --shadow-hover: 0 10px 26px rgba(99, 102, 241, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
 }
 
+button {
+  font-family: inherit;
+}
 
-/* Used the css here this programm  */
+img,
+canvas {
+  max-width: 100%;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+/* ---------- Shared animations ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ---------- Shared cards (Dashboard + Reports) ---------- */
+.balance-card {
+  background: var(--gradient);
+  color: #fff;
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-hover);
+  animation: fadeUp 0.5s ease both;
+}
+
+.balance-card p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.balance-card h1 {
+  margin: 0.2rem 0 0;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+}
+
+.summary-cards {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.income-card,
+.expense-card {
+  flex: 1;
+  background: var(--card);
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: fadeUp 0.6s ease both;
+}
+
+.income-card { border-left: 5px solid var(--income); }
+.expense-card { border-left: 5px solid var(--expense); animation-delay: 0.1s; }
+
+.income-card:hover,
+.expense-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.income-card p,
+.expense-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.income-card h3,
+.expense-card h3 {
+  margin: 0.3rem 0 0;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+}
+
+.income { color: var(--income); }
+.expense { color: var(--expense); }
+
+@media (max-width: 480px) {
+  .summary-cards {
+    flex-direction: column;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
