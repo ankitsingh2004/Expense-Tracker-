@@ -1,46 +1,89 @@
-
 .transactions-container {
-    max-width: 1000px;
-    margin: auto;
-    padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: clamp(0.8rem, 3vw, 1.5rem);
+}
+
+.transactions-container table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 1rem;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.5s ease both;
+}
+
+.transactions-container thead {
+  background: var(--gradient);
+  color: #fff;
+}
+
+.transactions-container th,
+.transactions-container td {
+  padding: 0.8rem;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.transactions-container tbody tr {
+  transition: background 0.2s ease;
+}
+
+.transactions-container tbody tr:hover {
+  background: rgba(99, 102, 241, 0.06);
+}
+
+.transactions-container tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.edit-btn,
+.delete-btn {
+  border: none;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.edit-btn {
+  background: #ffc107;
+  color: #000;
+}
+
+.delete-btn {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* Tablet / mobile: table scrolls sideways instead of breaking the layout */
+@media (max-width: 768px) {
+  .transactions-container table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
   }
-  
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
+
+  .transactions-container th,
+  .transactions-container td {
+    padding: 0.65rem 0.7rem;
+    font-size: 0.9rem;
   }
-  
-  thead {
-    background: #f9f9f9;
-  }
-  
-  td, th {
-    padding: 12px;
-    border: 1px solid #ddd;
-    text-align: center;
-  }
- 
-  .action-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-  }
-  
-  .edit-btn, .delete-btn {
-    border: none;
-    padding: 6px 12px;
-    cursor: pointer;
-    border-radius: 5px;
-  }
-  
-  .edit-btn {
-    background: #ffc107;
-    color: black;
-  }
-  
-  .delete-btn {
-    background: #dc3545;
-    color: white;
-  }
-  
+}
